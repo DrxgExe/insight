@@ -10,6 +10,33 @@ if (location.protocol.startsWith('http')) {
 const menu = header.querySelector('.menu-button')
 const themeButton = header.querySelector('.theme-toggle')
 const root = document.documentElement
+// Emit from a thin contour, leaving the original glyphs out of the light pass.
+const optics = document.createElementNS('http://www.w3.org/2000/svg','svg')
+optics.setAttribute('aria-hidden','true')
+optics.style.cssText = 'position:absolute;width:0;height:0;pointer-events:none'
+optics.innerHTML = '<defs>' + [['title',1],['section',.68],['coral',1.25]].map(([id,gain]) => {
+  const glow = id === 'coral' ? '#ff445d' : '#fff6ec'
+  const passes = [[1.6,.84],[6,.64],[19,.43],[42,.22]]
+  return `<filter id="emit-${id}" x="-40%" y="-120%" width="180%" height="340%" color-interpolation-filters="sRGB">
+    <feMorphology in="SourceAlpha" operator="dilate" radius="1" result="expanded"/>
+    <feComposite in="expanded" in2="SourceAlpha" operator="out" result="rim"/>
+    <feFlood flood-color="${glow}" result="light"/>
+    <feComposite in="light" in2="rim" operator="in" result="edge"/>
+    ${passes.map(([radius,strength],i)=>`
+      <feGaussianBlur in="edge" stdDeviation="${radius}"/>
+      <feComponentTransfer result="band${i}"><feFuncA type="linear" slope="${gain*strength}"/></feComponentTransfer>`).join('')}
+    <feMerge><feMergeNode in="band3"/><feMergeNode in="band2"/><feMergeNode in="band1"/><feMergeNode in="band0"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>`
+}).join('') + '</defs>'
+document.body.prepend(optics)
+const heroTitle = document.querySelector('.hero h1')
+if (heroTitle?.firstChild?.nodeType === Node.TEXT_NODE) {
+  const words = document.createElement('span')
+  const text = heroTitle.firstChild
+  text.replaceWith(words)
+  words.append(text)
+}
+root.classList.add('optical-type')
 function nameThemeButton() {
   const light = root.dataset.theme === 'light'
   themeButton.title = root.lang === 'ru'

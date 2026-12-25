@@ -71,14 +71,18 @@ html:not([data-theme="light"]) .report td b,.dark .report td b {color:#ff9fba}
  .report .figure {font-size:38px}
 }
 html:not([data-theme="light"]) body .hero h1 em {
-  filter:drop-shadow(0 2px 4px #12051066) drop-shadow(0 0 22px #ff486442)
+  filter:none
 }
 html:not([data-theme="light"]) body main :is(h1,.stage strong) {
-  text-shadow:0 3px 8px #09040985,0 0 20px #ffffff14
+  text-shadow:none
 }
 html:not([data-theme="light"]) body main h2 {
-  text-shadow:0 2px 6px #08040970,0 0 18px #ffffff0d
+  text-shadow:none
 }
+html.optical-type:not([data-theme="light"]) main :is(.heading h1,.stage strong,.hero h1 span) {filter:url("#emit-title")}
+.hero h1 span {display:block}
+html.optical-type:not([data-theme="light"]) main h2 {filter:url("#emit-section")}
+html.optical-type:not([data-theme="light"]) body .hero h1 em {filter:url("#emit-coral")}
 html:not([data-theme="light"]) body main :is(h3,.report caption,.steps button) {
   text-shadow:0 1px 3px #0005
 }
@@ -110,8 +114,8 @@ html:not([data-theme="light"]) body .hub b {box-shadow:0 0 26px #ff477582,0 0 88
   .heading .hero-actions {animation-delay:.22s}
   .heading>.symbol {animation:warp-in 1.1s cubic-bezier(.18,.69,.2,1) backwards}
   @keyframes page-in {
-    from {opacity:0;translate:0 38px;filter:blur(7px);transform:skewY(2deg)}
-    to {opacity:1;translate:0 0;filter:none;transform:none}
+    from {opacity:0;translate:0 38px;transform:skewY(2deg)}
+    to {opacity:1;translate:0 0;transform:none}
   }
   details[open] p {animation:page-in .5s ease-out backwards}
   .viewer[open] {animation:openFrame .58s cubic-bezier(.16,.74,.2,1)}
