@@ -15,7 +15,7 @@
  text-transform:uppercase;letter-spacing:0;font-kerning:normal;font-stretch:condensed;
  width:113%;transform:scaleX(.88);transform-origin:left;line-height:.98;
  font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:900;
- -webkit-text-stroke:.018em;animation:headline .85s cubic-bezier(.2,.75,.25,1)
+ -webkit-text-stroke:0;animation:headline .85s cubic-bezier(.2,.75,.25,1)
 }
 @keyframes headline {from {opacity:0;translate:0 24px}}
 .hero h1 em {display:block}

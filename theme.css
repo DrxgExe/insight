@@ -71,18 +71,18 @@ html:not([data-theme="light"]) .report td b,.dark .report td b {color:#ff9fba}
  .report .figure {font-size:38px}
 }
 html:not([data-theme="light"]) body .hero h1 em {
-  filter:drop-shadow(0 5px 10px #0009) drop-shadow(0 0 20px #ff4c7175) drop-shadow(0 0 56px #ff264f88) drop-shadow(0 0 100px #f125504a) drop-shadow(0 0 145px #ff355b42)
+  filter:drop-shadow(0 2px 4px #12051066) drop-shadow(0 0 22px #ff486442)
 }
 html:not([data-theme="light"]) body main :is(h1,.stage strong) {
-  text-shadow:0 5px 12px #000b,0 0 18px #ffffff55,0 0 54px #fff9f478,0 0 118px #ffd9ed59,0 0 175px #ffe4ed68
+  text-shadow:0 3px 8px #09040985,0 0 20px #ffffff14
 }
 html:not([data-theme="light"]) body main h2 {
-  text-shadow:0 4px 10px #0009,0 0 21px #ffffff47,0 0 51px #fff9f45c,0 0 98px #ffd9ed45,0 0 145px #ffe8ee50
+  text-shadow:0 2px 6px #08040970,0 0 18px #ffffff0d
 }
 html:not([data-theme="light"]) body main :is(h3,.report caption,.steps button) {
-  text-shadow:0 2px 6px #0007,0 0 20px #ffffff36,0 0 46px #ffd9ed30,0 0 84px #ffe6f136
+  text-shadow:0 1px 3px #0005
 }
-html:not([data-theme="light"]) body main .figure {text-shadow:0 0 25px #ffcfdb50,0 0 60px #ff6e962b,0 0 104px #ffbed139}
+html:not([data-theme="light"]) body main .figure {text-shadow:0 2px 5px #0005}
 .phone-shell:before {filter:sepia(.48) hue-rotate(315deg) saturate(.78) contrast(.8);opacity:.78}
 .phone-shell {background-color:#291a21}
 html:not([data-theme="light"]) body .hero .phone-shell {background:#301e28}
