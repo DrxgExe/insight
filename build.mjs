@@ -205,6 +205,15 @@ for(const lang of ['ru','uz']){
  const html=`<!DOCTYPE html>
 <html lang="${lang}"><head>
 <script>try{if(localStorage.getItem('insight-theme')==='light')document.documentElement.dataset.theme='light'}catch{}</script>
+<link rel="preload" as="image" href="${base+logo}">
+<script>
+try {
+  if (!sessionStorage.getItem('imh-intro') && !location.hash &&
+      !matchMedia('(prefers-reduced-motion: reduce)').matches && Element.prototype.animate) {
+    document.documentElement.classList.add('opening')
+  }
+} catch {}
+</script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${fullTitle}</title><meta name="description" content="${escape(desc)}">
 ${noindex?'<meta name="robots" content="noindex">':`<link rel="canonical" href="${url}">
@@ -213,6 +222,7 @@ ${['ru','uz','x-default'].map(l=>`<link rel="alternate" hreflang="${l}" href="${
 <script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@graph':[{'@type':'Organization',name:brand,email,url:origin+'/',logo:origin+'/'+logo},{'@type':'BreadcrumbList',itemListElement:crumbs.map((key,i)=>({'@type':'ListItem',position:i+1,name:label(key),item:origin+'/'+path(key)}))}]})}</script>
 <link rel="stylesheet" href="${base}styles.css"><link rel="stylesheet" href="${base}layout.css"><link rel="stylesheet" href="${base}studio.css"><link rel="stylesheet" href="${base}motion.css"><link rel="stylesheet" href="${base}editorial.css"><link rel="stylesheet" href="${base}theme.css"><script defer src="${base}script.js"></script></head>
 <body data-page="${id}" data-service="${service?id:''}">
+<div class="intro" aria-hidden="true"><div class="intro-mark"><img src="${base+logo}" fetchpriority="high" alt=""></div></div>
 <header class="site-header">${wordmark}<nav class="nav-links" id="nav">${menu.map(key=>link(key,label(key),key===id?'selected':'')).join('')}</nav>
 <div class="header-actions"><button class="theme-toggle" type="button" aria-label="${t('Светлая тема|Yorug‘ rejim')}"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg></button><div class="language-switch">${langLinks}</div><a class="header-cta" href="${noindex||id==='privacy'?href('contacts'):''}#brief">${t('Оставить заявку|Ariza qoldirish')}</a></div>
 <button class="menu-button" aria-controls="nav" aria-expanded="false" aria-label="${t('Меню|Menyu')}"><span></span><span></span></button></header>

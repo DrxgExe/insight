@@ -1,4 +1,33 @@
 @view-transition {navigation:auto}
+.intro {display:none}
+html.opening .intro {
+  display:grid;place-items:center;position:fixed;inset:0;z-index:100;
+  isolation:isolate;pointer-events:none;animation:intro-fallback .28s 2.5s forwards
+}
+.intro:before {
+  content:"";position:absolute;inset:0;z-index:-1;background:#100d13;
+  transition:opacity .65s ease
+}
+.intro.leaving:before {opacity:0}
+.intro-mark {
+  width:min(64%,480px);position:relative;opacity:0;
+  filter:drop-shadow(0 0 32px #ff536828)
+}
+.intro-mark img {width:100%}
+.intro-mark:after {
+  content:"";position:absolute;inset:0;
+  mask:url("Insight%20Marketing%20HUB.PNG") center/contain no-repeat;
+  background:linear-gradient(110deg,transparent 43%,#fff9 48%,white 50%,transparent 56%) 100% 0/320% 100%;
+  opacity:0
+}
+.intro.ready .intro-mark:after {animation:intro-glint .82s .38s ease-in-out}
+@keyframes intro-glint {
+  0% {background-position:100% 0;opacity:0}
+  30%,75% {opacity:.95}
+  100% {background-position:0 0;opacity:0}
+}
+@keyframes intro-fallback {to{opacity:0;visibility:hidden}}
+@media(prefers-reduced-motion:reduce){html.opening .intro {display:none}}
 .section .steps {display:grid;grid-template-columns:repeat(5,1fr);align-items:start;gap:0;position:relative}
 .steps .track {position:absolute;inset:0;width:100%;height:160px;overflow:visible;pointer-events:none}
 .steps .track use {filter:blur(5px);opacity:.75}

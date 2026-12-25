@@ -1,4 +1,52 @@
 const header = document.querySelector('header')
+async function playIntro() {
+  const intro = document.querySelector('.intro')
+  if (!intro || !document.documentElement.classList.contains('opening')) return
+  const mark = intro.querySelector('.intro-mark')
+  const destination = header.querySelector('.brand img')
+  const events = new AbortController()
+  let logoFade
+  const close = () => {
+    logoFade?.cancel()
+    events.abort()
+    document.documentElement.classList.remove('opening')
+    intro.remove()
+  }
+  for (const event of ['pointerdown','keydown','scroll','resize','pagehide']) {
+    window.addEventListener(event,close,{once:true,passive:true,signal:events.signal})
+  }
+  const timeout = setTimeout(close,2600)
+  try {
+    await mark.querySelector('img').decode()
+    if (!intro.isConnected || scrollY) return
+    sessionStorage.setItem('imh-intro','seen')
+    logoFade = destination.animate([{opacity:0},{opacity:0,offset:.87},{opacity:1}],{duration:1870,fill:'both'})
+    intro.classList.add('ready')
+    await mark.animate([
+      {clipPath:'inset(0 100% 0 0)',transform:'scale(.86)',opacity:0},
+      {clipPath:'inset(0 0 0 0)',transform:'scale(1)',opacity:1,offset:.62},
+      {clipPath:'inset(0 0 0 0)',transform:'scale(1)',opacity:1}
+    ],{duration:1130,easing:'cubic-bezier(.3,.7,.35,1)',fill:'both'}).finished
+    if (!intro.isConnected) return
+    const from = mark.getBoundingClientRect()
+    const to = destination.getBoundingClientRect()
+    const dx = to.left + to.width/2 - from.left - from.width/2
+    const dy = to.top + to.height/2 - from.top - from.height/2
+    const scale = Math.min(to.width/from.width,to.height/from.height)
+    intro.classList.add('leaving')
+    await mark.animate([
+      {transform:'none',opacity:1},
+      {transform:'translate('+dx+'px,'+dy+'px) scale('+scale+')',opacity:1,offset:.9},
+      {transform:'translate('+dx+'px,'+dy+'px) scale('+scale+')',opacity:0}
+    ],{duration:740,easing:'cubic-bezier(.72,0,.16,1)',fill:'both'}).finished
+  } catch {
+    // The site remains usable if image decoding or storage is unavailable.
+  } finally {
+    clearTimeout(timeout)
+    close()
+  }
+}
+playIntro()
 // Keep explicit filenames for local previews, directory URLs on static hosting.
 if (location.protocol.startsWith('http')) {
   document.querySelectorAll('a[href]').forEach(a => {
