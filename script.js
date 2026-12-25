@@ -2,6 +2,8 @@ const header = document.querySelector('header')
 async function playIntro() {
   const intro = document.querySelector('.intro')
   if (!intro || !document.documentElement.classList.contains('opening')) return
+  if (getComputedStyle(intro).getPropertyValue('--intro-ready').trim() !== '1') return
+  intro.hidden = false
   const mark = intro.querySelector('.intro-mark')
   const destination = header.querySelector('.brand img')
   const events = new AbortController()
