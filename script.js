@@ -1,326 +1,343 @@
-const header = document.querySelector("[data-header]");
-const menuButton = document.querySelector("[data-menu]");
-const nav = document.querySelector("[data-nav]");
-const revealItems = document.querySelectorAll(".reveal");
-const counters = document.querySelectorAll("[data-count]");
-const tiltCard = document.querySelector("[data-tilt]");
-const accordionButtons = document.querySelectorAll(".accordion button");
-const form = document.querySelector(".contact-form");
-const formNote = document.querySelector("[data-form-note]");
-const languageButtons = document.querySelectorAll("[data-lang]");
-const formSubject = document.querySelector("[data-form-subject]");
-
-const translations = {
-  uz: {
-    title: "Insight Marketing Hub | Marketing agentligi",
-    nav: ["Xizmatlar", "Natijalar", "Agentlik", "Insights", "Aloqa"],
-    headerCta: "Brief yuborish",
-    heroEyebrow: "Strategiya. Kontent. Natija.",
-    heroTitle: "Brendingizni auditoriya ko'radigan, ishonadigan va tanlaydigan qilamiz.",
-    heroCopy:
-      "Insight Marketing Hub bizneslar uchun SMM, performance reklama, kreativ kontent va marketing strategiyasini bir tizimga jamlaydi.",
-    heroButtons: ["Konsultatsiya olish", "Natijalarni ko'rish"],
-    phone: ["SMM strategiya", "30 kunlik kontent xarita", "Reels, stories, target va tahlil bir joyda", "Insight kampaniya", "Segment, kreativ, media reja"],
-    trustTitle: "Biz quradigan tizim",
-    trust: ["Marketing audit", "Kreativ konsept", "Media reja", "CRM va lead tracking", "Haftalik hisobot"],
-    servicesHeading: ["Xizmatlar", "Agentlik emas, o'sish uchun marketing bo'limi."],
-    services: [
-      ["SMM boshqaruv", "Kontent reja, post dizayn, Reels ssenariy, stories va community management."],
-      ["Target reklama", "Meta, Google va TikTok reklamalarida segmentatsiya, test va optimizatsiya."],
-      ["Brend strategiyasi", "Positioning, tone of voice, offer, raqobatchi tahlili va kommunikatsiya xaritasi."],
-      ["Kontent production", "Foto, video, motion dizayn va sotuvga yo'naltirilgan kreativ paketlar."],
-      ["Veb va landing", "Konversiyaga ishlaydigan sahifalar, forma, analitika va reklama pikseli."],
-      ["Analitika", "Dashboard, KPI, A/B test, haftalik tavsiyalar va aniq qarorlar."],
-    ],
-    resultsHeading: ["Natijalar", "Chiroyli kontent yetarli emas. Biz raqamlarni ham ko'ramiz."],
-    stats: ["Loyiha auditi", "O'rtacha lead o'sishi", "Haftada hisobot", "Soatda javob"],
-    cases: [
-      ["Ta'lim markazi", "3 haftada 412 ta ariza", "Offer qayta yozildi, Reels voronkasi va retargeting yo'lga qo'yildi."],
-      ["Restoran", "Bronlar soni +54%", "Mahalliy auditoriya, UGC kontent va haftalik promolar sinovdan o'tkazildi."],
-      ["E-commerce", "ROAS 4.8x gacha", "Katalog, kreativ testlar va checkout analytics asosida optimizatsiya qilindi."],
-    ],
-    processHeading: ["Jarayon", "Har bir oy aniq sprintlar bilan yuradi."],
-    process: [
-      ["Audit va brief", "Biznes, auditoriya, raqobatchilar va mavjud kanallarni tahlil qilamiz."],
-      ["Strategiya", "KPI, media reja, kontent ustunlari va kreativ yo'nalishni tasdiqlaymiz."],
-      ["Ishga tushirish", "Kontent, reklama, analitika va forma tracking bir paytda ishga tushadi."],
-      ["Optimizatsiya", "Haftalik hisobot asosida byudjet, kreativ va offerni yaxshilaymiz."],
-    ],
-    pricingHeading: ["Paketlar", "Startdan to to'liq marketing tizimgacha."],
-    pricing: [
-      ["SMM tartibga solish va kontent ritmini boshlash uchun.", "Audit + kontent", ["12 post/reels konsept", "Kontent kalendar", "Profil optimizatsiyasi"]],
-      ["Reklama, kontent va analitikani bitta tizimga kiritish uchun.", "SMM + Target", ["Strategiya va media reja", "Reklama kampaniyalari", "Haftalik KPI hisobot"]],
-      ["Lead, CRM, landing va brend kommunikatsiyasini kengaytirish uchun.", "Full marketing", ["Landing yoki funnel", "Production kunlari", "Dashboard va A/B test"]],
-    ],
-    popular: "Eng ommabop",
-    faqHeading: ["Savollar", "Hamkorlikdan oldin bilish kerak bo'lganlar."],
-    faq: [
-      ["Natija qancha vaqtda ko'rinadi?", "Birinchi tahliliy signal 7-10 kunda, barqaror natija odatda 30-60 kunlik sprintlarda shakllanadi."],
-      ["Reklama byudjeti alohidami?", "Ha. Agentlik xizmati va platformalarga ketadigan media byudjet alohida rejalashtiriladi."],
-      ["Faqat Instagram yuritasizlarmi?", "Yo'q. Instagram bilan birga Google, TikTok, Telegram, landing va analitika tizimlari bilan ham ishlaymiz."],
-    ],
-    contactHeading: ["Aloqa", "Brendingiz uchun o'sish rejasini tuzamiz.", "Qisqa brief qoldiring. Biz 24 soat ichida audit uchun savollar va keyingi qadamlarni yuboramiz."],
-    labels: ["Ism", "Telefon yoki Telegram", "Biznes yo'nalishi"],
-    placeholders: ["Ismingiz", "+998 yoki @username", "Nima sotishingiz va hozirgi marketing holati"],
-    formNote: "Yuborilgandan keyin brief insight.agency.uz@gmail.com emailiga boradi.",
-    sendingNote: "Yuborilmoqda... Agar birinchi marta ishlatilsa, email tasdiqlash oynasi chiqishi mumkin.",
-    subject: "Insight Marketing Hub - yangi brief",
-    footer: ["© 2026 Insight Marketing Hub. O'sishga yo'naltirilgan marketing.", "Yuqoriga"],
-  },
-  ru: {
-    title: "Insight Marketing Hub | Маркетинговое агентство",
-    nav: ["Услуги", "Кейсы", "Агентство", "Insights", "Контакты"],
-    headerCta: "Отправить бриф",
-    heroEyebrow: "Стратегия. Контент. Результат.",
-    heroTitle: "Делаем так, чтобы аудитория видела, доверяла и выбирала ваш бренд.",
-    heroCopy:
-      "Insight Marketing Hub объединяет SMM, performance-рекламу, креативный контент и маркетинговую стратегию в единую систему роста.",
-    heroButtons: ["Получить консультацию", "Смотреть результаты"],
-    phone: ["SMM стратегия", "Контент-карта на 30 дней", "Reels, stories, таргет и аналитика в одной системе", "Кампания Insight", "Сегмент, креатив, медиаплан"],
-    trustTitle: "Система, которую мы строим",
-    trust: ["Маркетинговый аудит", "Креативная концепция", "Медиаплан", "CRM и lead tracking", "Еженедельный отчет"],
-    servicesHeading: ["Услуги", "Не просто агентство, а маркетинговый отдел для роста."],
-    services: [
-      ["SMM управление", "Контент-план, дизайн постов, сценарии Reels, stories и community management."],
-      ["Таргетированная реклама", "Сегментация, тесты и оптимизация рекламы в Meta, Google и TikTok."],
-      ["Бренд-стратегия", "Позиционирование, tone of voice, оффер, анализ конкурентов и карта коммуникаций."],
-      ["Контент production", "Фото, видео, motion-дизайн и креативные пакеты, направленные на продажи."],
-      ["Веб и landing", "Конверсионные страницы, формы, аналитика и рекламные пиксели."],
-      ["Аналитика", "Dashboard, KPI, A/B тесты, еженедельные рекомендации и точные решения."],
-    ],
-    resultsHeading: ["Результаты", "Красивого контента мало. Мы смотрим и на цифры."],
-    stats: ["Аудитов проектов", "Средний рост лидов", "Отчета в месяц", "Часа на ответ"],
-    cases: [
-      ["Учебный центр", "412 заявок за 3 недели", "Переписали оффер, запустили Reels-воронку и ретаргетинг."],
-      ["Ресторан", "Брони выросли на +54%", "Протестировали локальную аудиторию, UGC-контент и еженедельные промо."],
-      ["E-commerce", "ROAS до 4.8x", "Оптимизировали каталог, тесты креативов и checkout analytics."],
-    ],
-    processHeading: ["Процесс", "Каждый месяц движется понятными спринтами."],
-    process: [
-      ["Аудит и бриф", "Анализируем бизнес, аудиторию, конкурентов и текущие каналы."],
-      ["Стратегия", "Утверждаем KPI, медиаплан, контент-опоры и креативное направление."],
-      ["Запуск", "Одновременно запускаем контент, рекламу, аналитику и tracking форм."],
-      ["Оптимизация", "Улучшаем бюджет, креативы и оффер на основе еженедельных отчетов."],
-    ],
-    pricingHeading: ["Пакеты", "От старта до полноценной маркетинговой системы."],
-    pricing: [
-      ["Для настройки SMM и запуска стабильного контент-ритма.", "Аудит + контент", ["12 концептов постов/Reels", "Контент-календарь", "Оптимизация профиля"]],
-      ["Чтобы объединить рекламу, контент и аналитику в одну систему.", "SMM + Target", ["Стратегия и медиаплан", "Рекламные кампании", "Еженедельный KPI отчет"]],
-      ["Для масштабирования лидов, CRM, landing и бренд-коммуникаций.", "Full marketing", ["Landing или funnel", "Production-дни", "Dashboard и A/B тест"]],
-    ],
-    popular: "Популярный выбор",
-    faqHeading: ["Вопросы", "Что важно знать до начала сотрудничества."],
-    faq: [
-      ["Когда будет виден результат?", "Первые аналитические сигналы видны через 7-10 дней, устойчивый результат обычно формируется за 30-60 дней."],
-      ["Рекламный бюджет оплачивается отдельно?", "Да. Услуги агентства и медиабюджет для платформ планируются отдельно."],
-      ["Вы ведете только Instagram?", "Нет. Мы работаем с Instagram, Google, TikTok, Telegram, landing-страницами и аналитикой."],
-    ],
-    contactHeading: ["Контакты", "Соберем план роста для вашего бренда.", "Оставьте короткий бриф. В течение 24 часов мы отправим вопросы для аудита и следующие шаги."],
-    labels: ["Имя", "Телефон или Telegram", "Направление бизнеса"],
-    placeholders: ["Ваше имя", "+998 или @username", "Что продаете и какая сейчас ситуация с маркетингом"],
-    formNote: "После отправки бриф придет на insight.agency.uz@gmail.com.",
-    sendingNote: "Отправляем... Если форма используется впервые, может открыться подтверждение email.",
-    subject: "Insight Marketing Hub - новый бриф",
-    footer: ["© 2026 Insight Marketing Hub. Маркетинг, ориентированный на рост.", "Наверх"],
-  },
-};
-
-const setText = (selector, value) => {
-  const element = document.querySelector(selector);
-  if (element) element.textContent = value;
-};
-
-const setList = (selector, values) => {
-  document.querySelectorAll(selector).forEach((element, index) => {
-    if (values[index] !== undefined) element.textContent = values[index];
-  });
-};
-
-const setCards = (selector, values) => {
-  document.querySelectorAll(selector).forEach((card, index) => {
-    const content = values[index];
-    if (!content) return;
-
-    const title = card.querySelector("h3");
-    const paragraph = card.querySelector("p");
-    const span = card.querySelector("span:not(.icon):not(.badge)");
-
-    if (content.length === 2) {
-      if (title) title.textContent = content[0];
-      if (paragraph) paragraph.textContent = content[1];
-    } else {
-      if (paragraph) paragraph.textContent = content[0];
-      if (title) title.textContent = content[1];
-      if (span) span.textContent = content[2];
+const header = document.querySelector('header')
+// Keep explicit filenames for local previews, directory URLs on static hosting.
+if (location.protocol.startsWith('http')) {
+  document.querySelectorAll('a[href]').forEach(a => {
+    if (a.origin === location.origin && a.getAttribute('href').includes('index.html')) {
+      a.pathname = a.pathname.replace(/index\.html$/, '')
     }
-  });
-};
+  })
+}
+const menu = header.querySelector('.menu-button')
+const themeButton = header.querySelector('.theme-toggle')
+const root = document.documentElement
+function nameThemeButton() {
+  const light = root.dataset.theme === 'light'
+  themeButton.title = root.lang === 'ru'
+    ? (light ? 'Тёмная тема' : 'Светлая тема')
+    : (light ? 'Tungi rejim' : 'Yorug‘ rejim')
+  themeButton.setAttribute('aria-label',themeButton.title)
+}
+nameThemeButton()
+themeButton.onclick = () => {
+  root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light'
+  nameThemeButton()
+  try { localStorage.setItem('insight-theme',root.dataset.theme) } catch {}
+}
+const toggle = open => {
+  header.classList.toggle('open', open)
+  menu.setAttribute('aria-expanded', String(open))
+}
+menu.onclick = () => toggle(!header.classList.contains('open'))
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && header.classList.contains('open')) {
+    toggle(false)
+    menu.focus()
+  }
+})
+document.addEventListener('click', e => {
+  if (!menu.contains(e.target)) toggle(false)
+})
+const scrollHeader = () => header.classList.toggle('scrolled', scrollY > 30)
+scrollHeader()
+addEventListener('scroll', scrollHeader, {passive:true})
 
-const applyLanguage = (lang) => {
-  const t = translations[lang] || translations.uz;
-  document.documentElement.lang = lang;
-  document.title = t.title;
+const projects = [...document.querySelectorAll('.work .art')]
+document.querySelectorAll('.steps').forEach(steps => {
+  const buttons = steps.querySelectorAll('button')
+  const note = steps.querySelector('output')
+  buttons.forEach(button => button.onclick = () => {
+    buttons.forEach(item => item.setAttribute('aria-pressed', String(item === button)))
+    note.textContent = button.dataset.note
+    if (note.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches)
+      note.animate([{opacity:.3,translate:'0 8px'},{opacity:1,translate:'0 0'}],{duration:380})
+  })
+})
+document.querySelectorAll('.report').forEach(report => {
+  const buttons = report.querySelectorAll('.report-top button')
+  const rows = report.querySelectorAll('tbody tr')
+  const figures = report.querySelectorAll('.figure')
+  buttons.forEach((button,month) => {
+    button.onclick = () => {
+      buttons.forEach(b => b.setAttribute('aria-pressed',String(b === button)))
+      figures.forEach((figure,i) => {
+        figure.textContent = rows[i+1].cells[month+1].textContent
+        if (figure.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          figure.animate([{opacity:.3,translate:'0 12px'},{opacity:1,translate:'0 0'}],
+            {duration:460,delay:i*65,fill:'backwards',easing:'ease-out'})
+        }
+      })
+    }
+  })
+})
+const ribbon = document.querySelector('main > .ribbon')
+if (ribbon && projects.length === 6 && Element.prototype.animate) {
+  const sequence = document.createElement('div')
+  sequence.className = 'sequence'
+  const stage = document.createElement('div')
+  stage.className = 'stage'
+  const title = document.createElement('strong')
+  title.textContent = root.lang === 'ru' ? 'Проекты' : 'Loyihalar'
+  stage.append(title)
+  const covers = projects.map(source => {
+    const cover = source.cloneNode(true)
+    cover.classList.add('cover')
+    cover.onclick = () => source.click()
+    stage.append(cover)
+    return cover
+  })
+  sequence.append(stage)
+  ribbon.before(sequence)
+  const clamp = x => Math.max(0,Math.min(1,x))
+  const smooth = x => x*x*(3-2*x)
+  let progress = 0
+  let ticking = false
+  function renderSequence() {
+    ticking = false
+    const box = sequence.getBoundingClientRect()
+    const height = stage.offsetHeight
+    if (!height || box.bottom < 0 || box.top > innerHeight) return
+    const target = clamp((height*.52-box.top)/(box.height-height*.48))
+    const velocity = Math.tanh((target-progress)*9)
+    progress += (target-progress)*.14
+    if (Math.abs(target-progress)<.0008) progress = target
+    else queueSequence()
+    const width = stage.clientWidth
+    const portrait = width < 720
+    const unit = Math.min(width/(portrait?2.45:3.65),height/(portrait?4.5:3.25))
+    stage.style.setProperty('--unit',unit+'px')
+    title.style.opacity = 1-smooth(clamp((progress-.23)*5))
+    // Interpolate between a rotating ellipse, paired decks and a contact sheet.
+    covers.forEach((cover,i) => {
+      const side = i%2 ? 1 : -1
+      const depth = Math.floor(i/2)
+      const angle = i*Math.PI/3 + progress*3.6
+      const fold = smooth(clamp((progress-.16-depth*.026)/.32))
+      const open = smooth(clamp((progress-.53-depth*.032)/.33))
+      const mix = (ring,deck,grid) => (ring*(1-fold)+deck*fold)*(1-open)+grid*open
+      const x = mix(Math.cos(angle)*Math.min(width*.346,unit*1.36),side*unit*(.39+depth*.1),unit*(portrait?side*.53:(i%3-1)*1.06))
+      const y = mix(Math.sin(angle)*height*.31,unit*(depth-1)*.11,unit*(portrait?(depth-1)*.9:(Math.floor(i/3)-.5)*.78))
+      const rotation = mix(18*Math.sin(angle),side*(depth-1)*11,0)
+      const scale = mix(.54+.13*Math.cos(angle),.78,1)
+      const skew = nextSkew(velocity,side)
+      cover.style.transform = 'translate('+x+'px,'+y+'px) rotate('+rotation+'deg) skewX('+skew+'deg) scale('+scale+')'
+      cover.style.filter = 'blur('+(Math.abs(skew)*.32)+'px)'
+      cover.tabIndex = open>.9 ? 0 : -1
+    })
+  }
+  function nextSkew(velocity,side) {
+    return Math.abs(velocity)<.01 ? 0 : velocity*side*9
+  }
+  function queueSequence() {
+    if (!ticking) requestAnimationFrame(renderSequence)
+    ticking = true
+  }
+  addEventListener('scroll',queueSequence,{passive:true})
+  addEventListener('resize',queueSequence)
+  queueSequence()
+}
 
-  setList(".nav-links a", t.nav);
-  setText(".header-cta", t.headerCta);
-  setText(".hero .eyebrow", t.heroEyebrow);
-  setText("h1", t.heroTitle);
-  setText(".hero-copy", t.heroCopy);
-  setList(".hero-actions .btn", t.heroButtons);
-  setText(".story-card span", t.phone[0]);
-  setText(".story-card strong", t.phone[1]);
-  setText(".story-card small", t.phone[2]);
-  setText(".post-card b", t.phone[3]);
-  setText(".post-card p", t.phone[4]);
-  setText(".trust-band p", t.trustTitle);
-  setList(".trust-grid span", t.trust);
-  setText("#services .eyebrow", t.servicesHeading[0]);
-  setText("#services h2", t.servicesHeading[1]);
-  setCards(".service-card", t.services);
-  setText("#cases .eyebrow", t.resultsHeading[0]);
-  setText("#cases h2", t.resultsHeading[1]);
-  setList(".stats-grid span", t.stats);
-  setCards(".case-card", t.cases);
-  setText("#process .eyebrow", t.processHeading[0]);
-  setText("#process h2", t.processHeading[1]);
-  setCards(".timeline-item", t.process);
-  setText("#pricing .eyebrow", t.pricingHeading[0]);
-  setText("#pricing h2", t.pricingHeading[1]);
-  document.querySelectorAll(".price-card").forEach((card, index) => {
-    const content = t.pricing[index];
-    if (!content) return;
-    setText(`.price-card:nth-child(${index + 1}) p`, content[0]);
-    setText(`.price-card:nth-child(${index + 1}) strong`, content[1]);
-    card.querySelectorAll("li").forEach((item, itemIndex) => {
-      item.textContent = content[2][itemIndex];
-    });
-  });
-  setText(".badge", t.popular);
-  setText(".faq .eyebrow", t.faqHeading[0]);
-  setText(".faq h2", t.faqHeading[1]);
-  document.querySelectorAll(".accordion button").forEach((button, index) => {
-    button.textContent = t.faq[index][0];
-  });
-  document.querySelectorAll(".accordion .panel").forEach((panel, index) => {
-    panel.textContent = t.faq[index][1];
-  });
-  setText(".contact .eyebrow", t.contactHeading[0]);
-  setText(".contact h2", t.contactHeading[1]);
-  setText(".contact > div > p:not(.eyebrow)", t.contactHeading[2]);
-  document.querySelectorAll(".contact-form label").forEach((label, index) => {
-    const control = label.querySelector("input, textarea");
-    label.childNodes[0].textContent = `\n            ${t.labels[index]}\n            `;
-    if (control) control.placeholder = t.placeholders[index];
-  });
-  setText(".contact-form button", t.headerCta);
-  setText(".form-note", t.formNote);
-  setText(".site-footer p", t.footer[0]);
-  setText(".site-footer a", t.footer[1]);
-  if (formSubject) formSubject.value = t.subject;
 
-  languageButtons.forEach((button) => {
-    button.classList.toggle("active", button.dataset.lang === lang);
-  });
-  localStorage.setItem("imh-language", lang);
-};
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  if (Element.prototype.animate && 'ResizeObserver' in window) {
+    const targets = document.querySelectorAll(
+      'main > .ribbon, main section:not(.hero) :is(h2,.lead,.tile,.steps,.report table,.hub,.work,details,.split form,.eyebrow,.more,.email,.btn), footer .section > div'
+    )
+    const tracks = []
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+    for (const el of targets) {
+      if (el.parentElement.closest('.tile,form,.work,details') || el.matches('.heading .lead,.heading .btn')) continue
+      const frames = el.matches('h2') ?
+        {translate:['0 48px','0 0'],scale:[.96,1]} :
+        el.matches('.work,.creative,.hub') ?
+        {scale:[.76,1], translate:['0 106px','0 0'], rotate:[el.matches(':nth-child(even)')?'4deg':'-4deg','0deg']} :
+        {translate:['0 70px','0 0'],scale:[.94,1]}
+      const animation = el.animate({...frames,opacity:[0,1]}, {
+        duration:1000, fill:'both', easing:'cubic-bezier(.22,.68,.32,1)'
+      })
+      animation.pause()
+      tracks.push({el, animation, progress: -1})
+    }
 
-window.addEventListener("scroll", () => {
-  header.classList.toggle("scrolled", window.scrollY > 24);
-});
-
-menuButton.addEventListener("click", () => {
-  nav.classList.toggle("open");
-});
-
-nav.querySelectorAll("a").forEach((link) => {
-  link.addEventListener("click", () => nav.classList.remove("open"));
-});
-
-languageButtons.forEach((button) => {
-  button.addEventListener("click", () => {
-    applyLanguage(button.dataset.lang);
-    nav.classList.remove("open");
-  });
-});
-
-const revealObserver = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("visible");
-        revealObserver.unobserve(entry.target);
+    // Measure layout positions independently of animated transforms.
+    function measure() {
+      const height = innerHeight
+      const end = Math.max(0, document.documentElement.scrollHeight - height)
+      const rows = new Map()
+      for (const track of tracks) {
+        let top = 0
+        for (let node = track.el; node; node = node.offsetParent) top += node.offsetTop
+        const index = rows.get(top) || 0
+        rows.set(top, index + 1)
+        const delay = Math.min(index, 3) * Math.min(height * .065, 64)
+        track.start = Math.min(end, top - height + delay)
+        track.finish = Math.min(end, track.start + Math.min(390, height * .38))
       }
-    });
-  },
-  { threshold: 0.16 }
-);
-
-revealItems.forEach((item, index) => {
-  item.style.transitionDelay = `${Math.min(index * 45, 260)}ms`;
-  revealObserver.observe(item);
-});
-
-const counterObserver = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((entry) => {
-      if (!entry.isIntersecting) return;
-
-      const counter = entry.target;
-      const target = Number(counter.dataset.count);
-      const suffix = target === 38 ? "%" : target === 4 ? "x" : target === 24 ? "h" : "+";
-      let frame = 0;
-      const frames = 72;
-
-      const tick = () => {
-        frame += 1;
-        const progress = 1 - Math.pow(1 - frame / frames, 3);
-        counter.textContent = `${Math.round(target * progress)}${suffix}`;
-
-        if (frame < frames) requestAnimationFrame(tick);
-      };
-
-      tick();
-      counterObserver.unobserve(counter);
-    });
-  },
-  { threshold: 0.45 }
-);
-
-counters.forEach((counter) => counterObserver.observe(counter));
-
-if (tiltCard) {
-  tiltCard.addEventListener("pointermove", (event) => {
-    const rect = tiltCard.getBoundingClientRect();
-    const x = (event.clientX - rect.left) / rect.width - 0.5;
-    const y = (event.clientY - rect.top) / rect.height - 0.5;
-    tiltCard.style.transform = `perspective(900px) rotateX(${y * -5}deg) rotateY(${x * 6}deg)`;
-  });
-
-  tiltCard.addEventListener("pointerleave", () => {
-    tiltCard.style.transform = "perspective(900px) rotateX(0deg) rotateY(0deg)";
-  });
-}
-
-accordionButtons.forEach((button) => {
-  button.addEventListener("click", () => {
-    const panel = button.nextElementSibling;
-    const isOpen = panel.classList.contains("open");
-
-    document.querySelectorAll(".panel").forEach((item) => item.classList.remove("open"));
-    accordionButtons.forEach((item) => item.setAttribute("aria-expanded", "false"));
-
-    if (!isOpen) {
-      panel.classList.add("open");
-      button.setAttribute("aria-expanded", "true");
+      schedule()
     }
-  });
-});
 
-if (form) {
-  form.addEventListener("submit", () => {
-    const lang = localStorage.getItem("imh-language") || "uz";
-    formNote.textContent = translations[lang].sendingNote;
-  });
+    let frame = 0
+    let last = 0
+    function schedule() {
+      if (!frame) frame = requestAnimationFrame(update)
+    }
+    function update(now) {
+      frame = 0
+      const damping = 1 - Math.exp(-Math.min(50,now-last) / 150)
+      last = now
+      for (const track of tracks) {
+        const {el, animation, progress, start, finish} = track
+        const target = reduced.matches || scrollY >= finish - .5 || el.contains(document.activeElement)
+          ? 1 : Math.max(0, (scrollY-start) / (finish-start))
+        if (target === progress) continue
+        const next = progress < 0 || Math.abs(target-progress)<.002
+          ? target : progress + (target-progress)*damping
+        animation.currentTime = next * 1000
+        track.progress = next
+        if (next > .12) el.classList.add('appear')
+        if (next === 0) el.classList.remove('appear')
+        if (next !== target) schedule()
+      }
+    }
+    addEventListener('scroll', schedule, {passive:true})
+    addEventListener('resize', measure)
+    document.addEventListener('focusin', schedule)
+    reduced.addEventListener('change', schedule)
+    new ResizeObserver(measure).observe(document.body)
+    measure()
+  }
+  const panel = document.querySelector('.hero-panel')
+  if (panel && matchMedia('(pointer:fine)').matches) {
+    panel.onpointermove = e => {
+      const box = panel.getBoundingClientRect()
+      const x = (e.clientX-box.left)/box.width - .5
+      const y = (e.clientY-box.top)/box.height - .5
+      panel.style.transform = 'translate('+x*18+'px,'+y*14+'px)'
+    }
+    panel.onpointerleave = () => panel.style.transform = ''
+  }
 }
 
-applyLanguage("ru");
+const {page,service} = document.body.dataset
+const directory = document.querySelector('.directory')
+if (directory) {
+  const icons = directory.querySelectorAll('.preview .symbol')
+  const links = directory.querySelectorAll('.service')
+  const select = index => {
+    icons.forEach((icon,i) => icon.classList.toggle('current',i === index))
+    links.forEach((link,i) => link.classList.toggle('current',i === index))
+  }
+  select(0)
+  links.forEach((link,i) => {
+    link.onpointerenter = link.onfocus = () => select(i)
+  })
+}
+
+const viewer = document.querySelector('.viewer')
+if (viewer && viewer.showModal) {
+  const works = [...document.querySelectorAll('.work')]
+  const [prev,next] = viewer.querySelectorAll('.controls button')
+  let index = 0
+  function display(i) {
+    index = (i + works.length) % works.length
+    const work = works[index]
+    const source = work.querySelector('.art')
+    const canvas = viewer.querySelector('.canvas')
+    canvas.className = 'canvas ' + source.classList[1]
+    canvas.replaceChildren(...[...source.querySelectorAll(':scope > img')].map(img => img.cloneNode()))
+    viewer.querySelector('strong').textContent = [...work.querySelectorAll('h3,p')].map(el => el.textContent).join(' / ')
+  }
+  works.forEach((work,i) => work.querySelector('button').onclick = () => {
+    display(i)
+    viewer.showModal()
+  })
+  viewer.querySelector('.close').onclick = () => viewer.close()
+  viewer.onclick = e => { if (e.target === viewer) viewer.close() }
+  prev.onclick = () => display(index - 1)
+  next.onclick = () => display(index + 1)
+  viewer.onkeydown = e => {
+    if (e.key === 'ArrowLeft') prev.click()
+    if (e.key === 'ArrowRight') next.click()
+  }
+}
+const slides = document.querySelectorAll('.scene')
+const dots = document.querySelectorAll('.selectors button')
+const phone = document.querySelector('.phone-shell')
+if (phone) {
+  let current = 0
+  function showSlide(index) {
+    current = (index + slides.length) % slides.length
+    slides.forEach((slide,i) => {
+      slide.hidden = current !== i
+      dots[i].setAttribute('aria-pressed',String(current === i))
+    })
+  }
+  dots.forEach((dot,i) => dot.onclick = () => showSlide(i))
+  let start
+  phone.ontouchstart = e => start = e.touches[0].clientX
+  phone.ontouchend = e => {
+    const dx = start - e.changedTouches[0].clientX
+    if (Math.abs(dx)>40) showSlide(current + Math.sign(dx))
+  }
+  phone.onkeydown = e => {
+    if (['ArrowRight','ArrowLeft'].includes(e.key)) {
+      showSlide(current + (e.key==='ArrowRight'?1:-1))
+      dots[current].focus()
+    }
+  }
+}
+const track = event => (window.dataLayer ||= []).push({event,page,service})
+if (service) track('view_service')
+const params = new URLSearchParams(location.search)
+const form = document.querySelector('form')
+const ru = document.documentElement.lang === 'ru'
+for (const name of ['utm_source','utm_medium','utm_campaign','utm_term','utm_content']) {
+  let value = params.get(name)
+  try {
+    if (value) sessionStorage.setItem(name,value.slice(0,200))
+    else value = sessionStorage.getItem(name)
+  } catch {}
+  if (value && form) form.append(Object.assign(document.createElement('input'),{type:'hidden',name,value:value.slice(0,200)}))
+}
+document.querySelectorAll('.language-switch a').forEach(a => {
+  if (location.hash && document.getElementById(location.hash.slice(1))) a.hash = location.hash
+})
+if (form) {
+  const output = form.querySelector('output')
+  const button = form.querySelector('button')
+  const {task,contact} = form.elements
+  let preset = ''
+  document.querySelectorAll('a[href="#brief"]').forEach(a => a.onclick = () => {
+    track('cta_click')
+    if (!a.dataset.task) return
+    if (!task.value || task.value === preset) task.value = preset = a.dataset.task
+    else if (!task.value.includes(a.dataset.task)) task.value = a.dataset.task+'\n'+task.value
+  })
+  form.addEventListener('focusin', () => track('form_start'), {once:true})
+  contact.oninput = () => contact.setCustomValidity('')
+  task.oninput = () => task.setCustomValidity('')
+  form.onsubmit = async e => {
+    e.preventDefault()
+    if (button.disabled) return
+    if (!/^(?:@[a-zA-Z][a-zA-Z0-9_]{4,31}|\+?\d{7,15})$/.test(contact.value.trim().replace(/[ ()-]/g,'')))
+      contact.setCustomValidity(ru?'Введите телефон или @username':'Telefon yoki @username kiriting')
+    if (!task.value.trim()) task.setCustomValidity(ru?'Опишите задачу':'Vazifani yozing')
+    if (!form.reportValidity()) return
+    button.disabled = true
+    output.textContent = ru?'Отправляем…':'Yuborilmoqda…'
+    try {
+      const data = new FormData(form)
+      data.delete('_next')
+      const response = await fetch(form.action.replace('.co/', '.co/ajax/'),{
+        method:'POST', headers:{Accept:'application/json'},body:data,signal:AbortSignal.timeout(20000)
+      })
+      const result = await response.json()
+      if (!response.ok || String(result.success) !== 'true') throw Error()
+      track('generate_lead')
+      form.reset()
+      location.assign(location.protocol === 'file:' ? form.dataset.success : form.dataset.success.replace(/index\.html$/, ''))
+    } catch {
+      output.textContent = ru?'Отправка не подтверждена. Напишите нам на почту или повторите попытку.':'Yuborish tasdiqlanmadi. Emailga yozing yoki qayta urinib ko‘ring.'
+      button.disabled = false
+    }
+  }
+}

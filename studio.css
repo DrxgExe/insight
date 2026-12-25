@@ -1,0 +1,125 @@
+body {background:#fffbf7;color:#19151a}
+main {position:relative}
+.site-header,.site-header.scrolled {
+ background:linear-gradient(120deg,#21182280,#59475152 37%,#18131855),#33273073;
+ border:1px solid #fff9;
+ box-shadow:inset 0 1px 2px #fff8,inset 0 -1px 3px #fff4,0 10px 28px #31151b21;
+ backdrop-filter:blur(22px) saturate(165%);
+ -webkit-backdrop-filter:blur(22px) saturate(165%)
+}
+.site-header .brand img {filter:drop-shadow(0 2px 3px #27142260)}
+.language-switch a,.nav-links a {color:white}
+.nav-links a:first-child,.nav-links .selected,.language-switch a.active {background:#ffffff29}
+.nav-links a:hover {background:#fff;color:#251723}
+.menu-button span {background:white}
+.header-cta,.btn.primary {background:linear-gradient(115deg,#cc1947,#ea4155);box-shadow:inset 0 1px 1px #fff5,0 8px 24px #c1234730}
+.btn {min-height:52px;padding:12px 24px}
+.btn.secondary {border-color:#27162a22}
+.hero:before,.heading:before {
+ content:"";position:absolute;inset:-120px 0 0;z-index:-1;
+ background:url(assets/glass.jpg) center/100% 100% no-repeat
+}
+.hero,.heading {position:relative}
+.hero:before,.heading:before {left:50%;transform:translateX(-50%);width:100vw;max-width:100vw}
+body {overflow-x:clip}
+.heading:before {opacity:.26;mask-image:linear-gradient(black,transparent)}
+.hero {min-height:0;padding:56px 0 68px;grid-template-columns:1.05fr 1fr}
+.hero h1 {line-height:1.01;font-size:76px}
+.hero h1 em {color:#e72c54}
+.hero-copy {max-width:590px;font-size:19px;color:#494148}
+.hero-panel {background:none;border:none;box-shadow:none;min-height:530px}
+.phone-shell {
+ width:290px;min-height:0;padding:14px 15px 24px;
+ background:linear-gradient(150deg,#fffefc,#fff5f0e6);
+ border:7px solid #1b181d;outline:2px solid #afa19f;
+ box-shadow:0 2px 0 4px #504446,0 38px 60px #41132252;
+ transform:rotate(6deg);touch-action:pan-y
+}
+.phone-top {height:20px;width:78px;margin-bottom:14px}
+.scene,.art {display:flex;justify-content:center;align-items:center;flex-direction:column;position:relative;overflow:hidden}
+.scene {height:188px;border-radius:26px;animation:rise .45s ease-out}
+.scene[hidden] {display:none}
+.mark {object-fit:contain;width:48%;height:56%;transition:transform .55s ease}
+.nur {background:linear-gradient(132deg,#0d3835,#071b1c 72%,#2d4941)}
+.nur .mark-nur {width:70%;height:47%}
+.nur .mark-namuna {width:33%;height:14%}
+.maff {background:linear-gradient(125deg,#231e22,#614239)}
+.azmol {background:linear-gradient(140deg,#4b6971,#192e3c)}
+.asu {background:linear-gradient(135deg,#fff,#d9dcff)}
+.rulman {background:linear-gradient(130deg,#d7f3ff,#fff)}
+.sensations {background:linear-gradient(140deg,#682044,#321327)}
+.selectors {display:flex;justify-content:center}
+.selectors button {cursor:pointer;background:none;border:0;padding:0;width:30px;height:36px;display:grid;place-items:center}
+.selectors button:before {content:"";height:7px;width:7px;border-radius:9px;background:#c8babc;transition:.25s}
+.selectors [aria-pressed=true]:before {width:23px;background:var(--rose)}
+.post-card {margin:0 0 6px;border-radius:17px;padding:13px;font-size:15px}
+.floating-note {padding:15px 25px;background:#fff9;box-shadow:inset 1px 1px 2px white,0 12px 32px #4c272337;pointer-events:none}
+.note-one {top:25%;left:10%}
+.note-two {bottom:17%;right:12%;animation-delay:-2s}
+.ribbon {background:#201c22;margin:0;padding:22px 0}
+.ribbon a {height:82px;width:200px;display:grid;place-items:center;flex:none}
+.ribbon .mark {width:136px;height:72px}
+.ribbon .mark-asu,.ribbon .mark-rulman {filter:brightness(0) invert(1);height:85px}
+.ribbon .mark-maff-alt {height:52px}
+.ribbon:focus-within div {animation-play-state:paused}
+.ribbon a:hover img,.work:hover img {transform:scale(1.09)}
+.portfolio {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:38px 22px;margin-top:40px}
+.art {aspect-ratio:1.42;border-radius:26px;isolation:isolate}
+.art:after {content:"";position:absolute;inset:-60%;background:linear-gradient(115deg,transparent 40%,#fff2,transparent 60%);transform:translateX(-70%);transition:transform .85s;pointer-events:none}
+.work:hover .art:after {transform:translateX(70%)}
+.art span {position:absolute;top:18px;left:20px;font-size:13px;color:#fffa}
+.asu span,.rulman span {color:#363958}
+.work h3 {margin:18px 0 6px;font-size:26px}
+.work p {color:var(--muted);margin:0;line-height:1.45}
+.soft {background:#f7f2f0}
+.tile {border-radius:20px;box-shadow:none}
+.issue {border:0;border-top:2px solid #d22b50;border-radius:0;background:transparent;padding:24px 0 12px}
+a.issue:hover {color:#c21c45;box-shadow:none}
+.symbol {height:68px;font-size:46px}
+.marketing-partner.tile {background:linear-gradient(115deg,#1d1920 40%,#592034)}
+.dark {background:#1b171d}
+.hub span {border-radius:22px;background:linear-gradient(130deg,#fb799f30,#ffdfbb08)}
+#results .tile {background:none;border:0;border-radius:0;border-left:1px solid #ddced2;padding:8px 24px}
+#results h3 {font-size:30px}
+#results .index {margin-bottom:20px}
+summary::marker {color:#d02b4f}
+@media(max-width:1450px){
+ .hero h1 {font-size:64px}
+ .hero {padding:44px 0 52px}
+}
+@media(max-width:1240px){
+ .nav-links a {color:#151216}
+ .hero h1 {font-size:54px}
+ .note-one {left:0}
+ .note-two {right:0}
+ .hero-actions .btn {padding:12px 14px}
+}
+@media(max-width:960px){
+ .hero {grid-template-columns:1fr}
+ .hero:before {background-position:90% bottom;background-size:auto 54%;mask-image:linear-gradient(transparent 42%,black 57%)}
+ .hero-copy {max-width:680px}
+ .portfolio {grid-template-columns:repeat(2,minmax(0,1fr))}
+ .note-one {left:12%}
+ .note-two {right:12%}
+}
+@media(max-width:640px){
+ .hero {padding:44px 0 34px;gap:22px}
+ .hero h1 {font-size:39px;line-height:1.06}
+ .hero-copy {font-size:17px}
+ .hero-panel {min-height:446px}
+ .phone-shell {width:238px;padding:12px 12px 17px;border-radius:38px}
+ .scene {height:150px}
+ .post-card {font-size:14px;padding:10px}
+ .note-one {left:0}
+ .note-two {right:0}
+ .floating-note {padding:10px 16px}
+ .portfolio {grid-template-columns:1fr;gap:28px}
+ .ribbon {padding:12px 0}
+ .ribbon a {width:156px}
+ .work h3 {font-size:23px}
+ .heading:before {opacity:.14}
+}
+@media(prefers-reduced-motion:reduce){
+ .ribbon div {display:grid;grid-template-columns:repeat(2,1fr);gap:0}
+ .ribbon a {width:100%}
+}
