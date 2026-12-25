@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="uz">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Insight | Arizalar</title>
+<link rel="stylesheet" href="panel.css">
+<script defer src="panel.js"></script>
+<script src="../insight.js"></script>
+<header><img src="../Insight%20Marketing%20HUB.PNG" alt="Insight Marketing Hub"><small id="mode">Lokal CRM</small><select id="ui" aria-label="Til / Язык"><option value="ru">RU</option><option value="uz">UZ</option></select><button id="logout" hidden>Chiqish</button></header>
+<main>
+<p id="error" role="alert"></p>
+<form id="login" hidden>
+<h1 id="title"></h1>
+<label hidden id="mailLabel">Email<input id="email" type="email" autocomplete="username"></label>
+<label>Admin paroli<input type="password" id="password" minlength="12" maxlength="128" required placeholder="Kamida 12 ta belgi"></label>
+<label id="repeat">Parolni takrorlang<input type="password" id="confirmation" autocomplete="new-password"></label>
+<button class="primary">Kirish</button>
+</form>
+<section hidden id="desk">
+<div class="line"><h1>Arizalar</h1><button id="openCopy">Sayt kontenti</button><a href="../uz/#brief" target="_blank" rel="noopener">Brifni ochish ↗</a></div>
+<div id="totals"></div>
+<div class="line tools">
+<input type="search" id="search" placeholder="Ism, telefon yoki vazifa" aria-label="Qidiruv">
+<select id="filter" aria-label="Holat"><option value="">Barcha holatlar</option></select>
+<button id="refresh">Yangilash</button></div>
+<div id="list"></div>
+</section>
+<section hidden id="cms">
+<div class="line"><h1>Sayt kontenti</h1><button id="back">Arizalar</button></div>
+<div class="line tools">
+<select id="language" aria-label="Til"><option>uz</option><option>ru</option></select>
+<select id="pages" aria-label="Sahifa"></select>
+<a id="preview" target="_blank" rel="noopener">Sahifani ochish ↗</a>
+</div>
+<div class="line save"><span role="status" id="notice"></span><button id="save">Saqlash</button></div>
+<div id="fields"></div>
+</section>
+</main>
+<dialog>
+<form id="edit">
+<div class="line"><h2 id="person"></h2><button type="button" id="close" aria-label="Yopish">×</button></div>
+<strong id="contact"></strong><p id="task"></p><p id="source"></p>
+<p id="delivery"></p>
+<label>Holat<select id="status"></select></label>
+<label>Ichki izoh<textarea id="note" rows="4" maxlength="4000"></textarea></label>
+<p role="alert" id="problem"></p>
+<button class="primary">Saqlash</button>
+</form>
+</dialog>
+</html>

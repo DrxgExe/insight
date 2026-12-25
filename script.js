@@ -1,4 +1,13 @@
 const header = document.querySelector('header')
+if(window.insight?.online || document.body.hasAttribute('data-local-crm')){
+  const nodes=insight.editable(document)
+  const key=document.documentElement.lang+'/'+(document.body.dataset.page||'home')
+  insight.readCopy(key).then(entries=>{
+    for(const {node,id,original} of nodes){
+      if(typeof entries[id]==='string') node.textContent=node.textContent.replace(original,()=>entries[id])
+    }
+  }).catch(()=>console.warn('CMS unavailable'))
+}
 async function playIntro() {
   const intro = document.querySelector('.intro')
   if (!intro || !document.documentElement.classList.contains('opening')) return
@@ -450,11 +459,19 @@ if (form) {
     try {
       const data = new FormData(form)
       data.delete('_next')
-      const response = await fetch(form.action.replace('.co/', '.co/ajax/'),{
-        method:'POST', headers:{Accept:'application/json'},body:data,signal:AbortSignal.timeout(20000)
+      const local = form.getAttribute('action') === '/api/leads'
+      if(window.insight?.online){
+        const saved=await insight.submit({...Object.fromEntries(data),page:location.pathname})
+        if(!saved.success) throw Error()
+      }else{
+      const response = await fetch(local ? form.action : form.action.replace('.co/', '.co/ajax/'),{
+        method:'POST', headers:local ? {'Content-Type':'application/json'} : {Accept:'application/json'},
+        body:local ? JSON.stringify({...Object.fromEntries(data),page:location.pathname}) : data,
+        signal:AbortSignal.timeout(20000)
       })
       const result = await response.json()
       if (!response.ok || String(result.success) !== 'true') throw Error()
+      }
       track('generate_lead')
       form.reset()
       location.assign(location.protocol === 'file:' ? form.dataset.success : form.dataset.success.replace(/index\.html$/, ''))
