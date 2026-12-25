@@ -8,7 +8,9 @@ async function playIntro() {
   const destination = header.querySelector('.brand img')
   const events = new AbortController()
   let logoFade
+  let progressFrame
   const close = () => {
+    cancelAnimationFrame(progressFrame)
     logoFade?.cancel()
     events.abort()
     document.documentElement.classList.remove('opening')
@@ -22,25 +24,69 @@ async function playIntro() {
     await mark.querySelector('img').decode()
     if (!intro.isConnected || scrollY) return
     sessionStorage.setItem('imh-intro','seen')
-    logoFade = destination.animate([{opacity:0},{opacity:0,offset:.87},{opacity:1}],{duration:1870,fill:'both'})
-    intro.classList.add('ready')
-    await mark.animate([
-      {clipPath:'inset(0 100% 0 0)',transform:'scale(.86)',opacity:0},
-      {clipPath:'inset(0 0 0 0)',transform:'scale(1)',opacity:1,offset:.62},
-      {clipPath:'inset(0 0 0 0)',transform:'scale(1)',opacity:1}
-    ],{duration:1130,easing:'cubic-bezier(.3,.7,.35,1)',fill:'both'}).finished
-    if (!intro.isConnected) return
+    clearTimeout(timeout)
+    const duration = 4500
+    const image = mark.querySelector('img')
     const from = mark.getBoundingClientRect()
     const to = destination.getBoundingClientRect()
     const dx = to.left + to.width/2 - from.left - from.width/2
     const dy = to.top + to.height/2 - from.top - from.height/2
     const scale = Math.min(to.width/from.width,to.height/from.height)
-    intro.classList.add('leaving')
-    await mark.animate([
-      {transform:'none',opacity:1},
-      {transform:'translate('+dx+'px,'+dy+'px) scale('+scale+')',opacity:1,offset:.9},
-      {transform:'translate('+dx+'px,'+dy+'px) scale('+scale+')',opacity:0}
-    ],{duration:740,easing:'cubic-bezier(.72,0,.16,1)',fill:'both'}).finished
+    const timing = {duration,fill:'both'}
+    const animations = []
+    const play = (el,frames,options=timing) => {
+      const animation = el.animate(frames,options)
+      animations.push(animation)
+      return animation
+    }
+    // Slice the original artwork only during assembly, then use one intact image.
+    for (let i=0;i<12;i++) {
+      const slice = image.cloneNode()
+      slice.className = 'prism'
+      slice.style.clipPath = 'inset(0 '+((11-i)*100/12)+'% 0 '+(i*100/12)+'%)'
+      mark.append(slice)
+      const side = i%2 ? 1 : -1
+      play(slice,[
+        {opacity:0,transform:'translate3d('+((i-5.5)*4)+'%,'+(side*98)+'%,0) skewX('+side*16+'deg)',easing:'cubic-bezier(.18,.74,.24,1)'},
+        {opacity:1,transform:'translate3d(0,0,0) skewX(0deg)',offset:.76},
+        {opacity:1,offset:.91},{opacity:0}
+      ],{delay:i*57,duration:1660-i*57,easing:'linear',fill:'both',
+        composite:'replace'})
+    }
+    play(image,[{opacity:0},{opacity:0,offset:.32},{opacity:1,offset:.35},{opacity:1}])
+    logoFade = play(destination,[{opacity:0},{opacity:0,offset:.967},{opacity:1}])
+    const curtain = document.createElement('div')
+    curtain.className = 'curtain'
+    intro.prepend(curtain)
+    const meter = document.createElement('div')
+    meter.className = 'intro-meter'
+    meter.innerHTML = '<span role="status">'+(document.documentElement.lang==='ru'?'Загрузка':'Yuklanmoqda')+'</span><b>0%</b><i></i>'
+    intro.append(meter)
+    const number = meter.querySelector('b')
+    const bar = meter.querySelector('i')
+    play(meter,[{opacity:0},{opacity:1,offset:.09},{opacity:1,offset:.75},{opacity:0,offset:.84},{opacity:0}])
+    play(curtain,[{opacity:1},{opacity:1,offset:.53},{opacity:0,offset:.97},{opacity:0}])
+    intro.classList.add('ready')
+    const frames = []
+    for(let i=0;i<=100;i++) {
+      const t=i/100
+      const u=Math.max(0,Math.min(1,(t-.59)/.39))
+      const travel=u*u*u*(10-15*u+6*u*u)
+      const size=(.86+.14*Math.sin(Math.min(1,t/.59)*Math.PI/2))*(1-travel)+scale*travel
+      const x=dx*travel, y=dy*travel*(1.45-.45*travel)
+      frames.push({transform:'translate3d('+x+'px,'+y+'px,0) scale('+size+')',opacity:Math.min(1,(1-t)/.033)})
+    }
+    const flight = play(mark,frames)
+    const start = document.timeline.currentTime
+    if (start != null) animations.forEach(a => { a.startTime = start })
+    function updateMeter() {
+      const ratio = Math.min(1,flight.currentTime/(duration*.72))
+      number.textContent = Math.floor(ratio*100)+'%'
+      bar.style.transform = 'scaleX('+ratio+')'
+      if (ratio < 1 && intro.isConnected) progressFrame = requestAnimationFrame(updateMeter)
+    }
+    updateMeter()
+    await flight.finished
   } catch {
     // The site remains usable if image decoding or storage is unavailable.
   } finally {
